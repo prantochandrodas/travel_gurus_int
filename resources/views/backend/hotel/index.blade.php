@@ -129,7 +129,7 @@
                     render: function(data, type, row) {
                         return '<img src="' + '{{ asset('uploads/hotel/') }}' + '/' +
                             data +
-                            '" height="100"/>'; // Render image
+                            '" width="100"/>'; // Render image
                     },
                     orderable: false,
                     searchable: false

@@ -15,7 +15,6 @@
                     @csrf
 
                     <div class="row">
-
                         <!-- text -->
                         <div class="col-md-12 mb-3">
                             <label for="text" class="form-label fw-bold text-dark">
@@ -105,7 +104,6 @@
                         window.location.href =
                             "{{ route('advertisement.index') }}?added-successfully=" +
                             encodeURIComponent(response.message);
-
                     }
                 },
                 error: function(xhr) {
@@ -129,9 +127,6 @@
                             $(".select-page-error").text(errors.select_page[0])
                                 .show();
                         }
-
-
-
                         // Auto-hide error messages after 3 seconds
                         setTimeout(function() {
                             $(".invalid-feedback").fadeOut();

@@ -620,7 +620,6 @@
                                                 <span class="text-danger">{{ $message }}</span>
                                             @enderror
                                         </div>
-
                                     </div>
                                 </div>
 
@@ -698,23 +697,19 @@
 
                                     @foreach ($attributes as $attribute)
                                         <h3 class="mb-3">Attribute: {{ $attribute->name }}</h3>
-
                                         <div class="p-3 mb-4" style="background:#fff">
-
                                             @foreach ($attribute->terms as $term)
                                                 <div class="form-check mb-2">
                                                     <input class="form-check-input" type="checkbox"
                                                         name="attributes[{{ $attribute->id }}][]"
                                                         value="{{ $term->id }}" id="term_{{ $term->id }}"
                                                         {{ in_array($term->id, $selectedTerms) ? 'checked' : '' }}>
-
                                                     <label class="form-check-label" for="term_{{ $term->id }}"
                                                         style="color:black; font-size:15px">
                                                         {{ $term->name }}
                                                     </label>
                                                 </div>
                                             @endforeach
-
                                         </div>
                                     @endforeach
                                     <h3>Destination Image Gallery</h3>

@@ -1,9 +1,12 @@
 <?php
 
+use App\Http\Controllers\Backend\ActivitiesAttributesController;
+use App\Http\Controllers\Backend\ActivitiesAttributesTermController;
 use App\Http\Controllers\Backend\ActivitiesController;
 use App\Http\Controllers\Backend\ActivitiesFacilitiesController;
 use App\Http\Controllers\Backend\ActivitiesTransportsController;
 use App\Http\Controllers\Backend\AdvertisementController;
+use App\Http\Controllers\Backend\AgentController;
 use App\Http\Controllers\Backend\BlogCategoryController;
 use App\Http\Controllers\Backend\BlogController;
 use App\Http\Controllers\Backend\BranchController;
@@ -15,11 +18,15 @@ use App\Http\Controllers\Backend\DestinationController;
 use App\Http\Controllers\Backend\HotelAttributesController;
 use App\Http\Controllers\Backend\HotelAttributesTermsController;
 use App\Http\Controllers\Backend\HotelController;
+use App\Http\Controllers\Backend\StaffController;
 use App\Http\Controllers\Backend\StateController;
 use App\Http\Controllers\Backend\TourAttributesController;
 use App\Http\Controllers\Backend\TourAttributesTermsController;
 use App\Http\Controllers\Backend\TourCategoryController;
 use App\Http\Controllers\Backend\TourController;
+use App\Http\Controllers\Backend\TransportAttributsController;
+use App\Http\Controllers\Backend\TransportAttributsTermsController;
+use App\Http\Controllers\Backend\TransportController;
 use App\Http\Controllers\Backend\VisaCategoryController;
 use App\Http\Controllers\Backend\VisaController;
 use App\Models\ActivitiesFacilities;
@@ -158,6 +165,15 @@ Route::prefix('admin')->group(function () {
         Route::post('/activities/image/delete', [ActivitiesController::class, 'deleteImage'])
             ->name('activities.image.delete');
 
+        Route::get('activities-attributes', [ActivitiesAttributesController::class, 'index'])->name('activities-attributes.index');
+        Route::get('activities-attributes/getdata', [ActivitiesAttributesController::class, 'getdata'])->name('activities-attributes.getdata');
+        Route::get('activities-attributes/create', [ActivitiesAttributesController::class, 'create'])->name('activities-attributes.create');
+        Route::post('activities-attributes/store', [ActivitiesAttributesController::class, 'store'])->name('activities-attributes.store');
+        Route::delete('activities-attributes/distroy/{id}', [ActivitiesAttributesController::class, 'distroy'])->name('activities-attributes.distroy');
+        Route::get('activities-attributes/edit/{id}', [ActivitiesAttributesController::class, 'edit'])->name('activities-attributes.edit');
+        Route::put('activities-attributes/update/{id}', [ActivitiesAttributesController::class, 'update'])->name('activities-attributes.update');
+        Route::post('/activities-attributes/toggle-status', [ActivitiesAttributesController::class, 'toggleStatus'])->name('activities-attributes.toggleStatus');
+
         Route::get('activities-facilities', [ActivitiesFacilitiesController::class, 'index'])->name('activities-facilities.index');
         Route::get('activities-facilities/getdata', [ActivitiesFacilitiesController::class, 'getdata'])->name('activities-facilities.getdata');
         Route::get('activities-facilities/create', [ActivitiesFacilitiesController::class, 'create'])->name('activities-facilities.create');
@@ -175,6 +191,15 @@ Route::prefix('admin')->group(function () {
         Route::get('activities-transports/edit/{id}', [ActivitiesTransportsController::class, 'edit'])->name('activities-transports.edit');
         Route::put('activities-transports/update/{id}', [ActivitiesTransportsController::class, 'update'])->name('activities-transports.update');
         Route::post('/activities-transports/toggle-status', [ActivitiesTransportsController::class, 'toggleStatus'])->name('activities-transports.toggleStatus');
+
+        Route::get('activities-attributes/{id}/terms', [ActivitiesAttributesTermController::class, 'index'])->name('activities-attributes-terms.index');
+        Route::get('activities-attributes-terms/getdata/{id}', [ActivitiesAttributesTermController::class, 'getdata'])->name('activities-attributes-terms.getdata');
+        Route::get('activities-attributes-terms/create', [ActivitiesAttributesTermController::class, 'create'])->name('activities-attributes-terms.create');
+        Route::post('activities-attributes-terms/store', [ActivitiesAttributesTermController::class, 'store'])->name('activities-attributes-terms.store');
+        Route::delete('activities-attributes-terms/distroy/{id}/{attributesId}', [ActivitiesAttributesTermController::class, 'distroy'])->name('activities-attributes-terms.distroy');
+        Route::get('activities-attributes-terms/edit/{id}', [ActivitiesAttributesTermController::class, 'edit'])->name('activities-attributes-terms.edit');
+        Route::put('activities-attributes-terms/update/{id}', [ActivitiesAttributesTermController::class, 'update'])->name('activities-attributes-terms.update');
+        Route::post('/activities-attributes-terms/toggle-status', [ActivitiesAttributesTermController::class, 'toggleStatus'])->name('activities-attributes-terms.toggleStatus');
 
         Route::get('visa', [VisaController::class, 'index'])->name('visa.index');
         Route::get('visa/getdata', [VisaController::class, 'getdata'])->name('visa.getdata');
@@ -217,6 +242,8 @@ Route::prefix('admin')->group(function () {
             ->name('tour.image.delete');
 
 
+
+
         Route::get('tour-category', [TourCategoryController::class, 'index'])->name('tour-category.index');
         Route::get('tour-category/getdata', [TourCategoryController::class, 'getdata'])->name('tour-category.getdata');
         Route::get('tour-category/create', [TourCategoryController::class, 'create'])->name('tour-category.create');
@@ -243,6 +270,36 @@ Route::prefix('admin')->group(function () {
         Route::get('tour-attributes-terms/edit/{id}', [TourAttributesTermsController::class, 'edit'])->name('tour-attributes-terms.edit');
         Route::put('tour-attributes-terms/update/{id}', [TourAttributesTermsController::class, 'update'])->name('tour-attributes-terms.update');
         Route::post('/tour-attributes-terms/toggle-status', [TourAttributesTermsController::class, 'toggleStatus'])->name('tour-attributes-terms.toggleStatus');
+
+
+        Route::get('transport-attributes', [TransportAttributsController::class, 'index'])->name('transport-attributes.index');
+        Route::get('transport-attributes/getdata', [TransportAttributsController::class, 'getdata'])->name('transport-attributes.getdata');
+        Route::get('transport-attributes/create', [TransportAttributsController::class, 'create'])->name('transport-attributes.create');
+        Route::post('transport-attributes/store', [TransportAttributsController::class, 'store'])->name('transport-attributes.store');
+        Route::delete('transport-attributes/distroy/{id}', [TransportAttributsController::class, 'distroy'])->name('transport-attributes.distroy');
+        Route::get('transport-attributes/edit/{id}', [TransportAttributsController::class, 'edit'])->name('transport-attributes.edit');
+        Route::put('transport-attributes/update/{id}', [TransportAttributsController::class, 'update'])->name('transport-attributes.update');
+        Route::post('/transport-attributes/toggle-status', [TransportAttributsController::class, 'toggleStatus'])->name('transport-attributes.toggleStatus');
+
+        Route::get('transport-attributes/{id}/terms', [TransportAttributsTermsController::class, 'index'])->name('transport-attributes-terms.index');
+        Route::get('transport-attributes-terms/getdata/{id}', [TransportAttributsTermsController::class, 'getdata'])->name('transport-attributes-terms.getdata');
+        Route::get('transport-attributes-terms/create', [TransportAttributsTermsController::class, 'create'])->name('transport-attributes-terms.create');
+        Route::post('transport-attributes-terms/store', [TransportAttributsTermsController::class, 'store'])->name('transport-attributes-terms.store');
+        Route::delete('transport-attributes-terms/distroy/{id}/{attributesId}', [TransportAttributsTermsController::class, 'distroy'])->name('transport-attributes-terms.distroy');
+        Route::get('transport-attributes-terms/edit/{id}', [TransportAttributsTermsController::class, 'edit'])->name('transport-attributes-terms.edit');
+        Route::put('transport-attributes-terms/update/{id}', [TransportAttributsTermsController::class, 'update'])->name('transport-attributes-terms.update');
+        Route::post('/transport-attributes-terms/toggle-status', [TransportAttributsTermsController::class, 'toggleStatus'])->name('transport-attributes-terms.toggleStatus');
+
+        Route::get('transport', [TransportController::class, 'index'])->name('transport.index');
+        Route::get('transport/getdata', [TransportController::class, 'getdata'])->name('transport.getdata');
+        Route::get('transport/create', [TransportController::class, 'create'])->name('transport.create');
+        Route::post('transport/store', [TransportController::class, 'store'])->name('transport.store');
+        Route::delete('transport/distroy/{id}', [TransportController::class, 'distroy'])->name('transport.distroy');
+        Route::get('transport/edit/{id}', [TransportController::class, 'edit'])->name('transport.edit');
+        Route::put('transport/update/{id}', [TransportController::class, 'update'])->name('transport.update');
+        Route::post('/transport/toggle-status', [TransportController::class, 'toggleStatus'])->name('transport.toggleStatus');
+        Route::post('/transport/image/delete', [TransportController::class, 'deleteImage'])
+            ->name('transport.image.delete');
 
         Route::get('country', [CountryController::class, 'index'])->name('country.index');
         Route::get('country/getdata', [CountryController::class, 'getdata'])->name('country.getdata');
@@ -312,6 +369,27 @@ Route::prefix('admin')->group(function () {
         Route::get('/get-city-by-country/{id}', [CustomerController::class, 'getCityByCountry']);
         Route::get('/get-city-by-state/{country_id}/{state_id}', [CustomerController::class, 'getCityByState']);
         Route::get('customer/show/{id}', [CustomerController::class, 'show'])->name('customer.show');
+
+
+        Route::get('staff', [StaffController::class, 'index'])->name('staff.index');
+        Route::get('staff/getdata', [StaffController::class, 'getdata'])->name('staff.getdata');
+        Route::get('staff/create', [StaffController::class, 'create'])->name('staff.create');
+        Route::post('staff/store', [StaffController::class, 'store'])->name('staff.store');
+        Route::delete('staff/distroy/{id}', [StaffController::class, 'distroy'])->name('staff.distroy');
+        Route::get('staff/edit/{id}', [StaffController::class, 'edit'])->name('staff.edit');
+        Route::put('staff/update/{id}', [StaffController::class, 'update'])->name('staff.update');
+        Route::post('/staff/toggle-status', [StaffController::class, 'toggleStatus'])->name('staff.toggleStatus');
+        Route::get('staff/show/{id}', [StaffController::class, 'show'])->name('staff.show');
+
+        Route::get('agent', [AgentController::class, 'index'])->name('agent.index');
+        Route::get('agent/getdata', [AgentController::class, 'getdata'])->name('agent.getdata');
+        Route::get('agent/create', [AgentController::class, 'create'])->name('agent.create');
+        Route::post('agent/store', [AgentController::class, 'store'])->name('agent.store');
+        Route::delete('agent/distroy/{id}', [AgentController::class, 'distroy'])->name('agent.distroy');
+        Route::get('agent/edit/{id}', [AgentController::class, 'edit'])->name('agent.edit');
+        Route::put('agent/update/{id}', [AgentController::class, 'update'])->name('agent.update');
+        Route::post('/agent/toggle-status', [AgentController::class, 'toggleStatus'])->name('agent.toggleStatus');
+        Route::get('agent/show/{id}', [AgentController::class, 'show'])->name('agent.show');
 
         Route::get('blog', [BlogController::class, 'index'])->name('blog.index');
         Route::get('blog/getdata', [BlogController::class, 'getdata'])->name('blog.getdata');

@@ -1,0 +1,182 @@
+@extends('layouts.backend')
+@section('main')
+    <!-- success message  -->
+    @if (session('success'))
+        <div class="alert alert-success">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    <!-- error message  -->
+    @if (session('error'))
+        <div class="alert alert-danger">
+            {{ session('error') }}
+        </div>
+    @endif
+
+@section('title')
+    Activities Attributes : {{ $attribute->name }}
+@endsection
+
+<!--begin::Toolbar-->
+<div id="kt_app_toolbar" class="app-toolbar py-3 py-lg-6">
+    <!--begin::Toolbar container-->
+    <div id="kt_app_toolbar_container" class="app-container container-fluid d-flex flex-stack">
+        <!--begin::Page title-->
+        <div class="page-title d-flex flex-column justify-content-center flex-wrap me-3">
+            <!--begin::Title-->
+            <h1 class="page-heading d-flex text-dark fw-bold fs-3 flex-column justify-content-center my-0">
+                Activities Attributes : {{ $attribute->name }}
+            </h1>
+            <!--end::Title-->
+            <!--begin::Breadcrumb-->
+            <ul class="breadcrumb breadcrumb-separatorless fw-semibold fs-7 my-0 pt-1">
+                <!--begin::Item-->
+                <li class="breadcrumb-item text-muted">
+                    <a href="{{ route('admin.dashboard') }}" class="text-muted text-hover-primary">
+                        {{ __('messages.dashboard') }}</a>
+                </li>
+                <!--end::Item-->
+                <!--begin::Item-->
+                <li class="breadcrumb-item">
+                    <span class="bullet bg-gray-400 w-5px h-2px"></span>
+                </li>
+                <!--end::Item-->
+                <!--begin::Item-->
+                <li class="breadcrumb-item text-muted">Activities Attributes : {{ $attribute->name }}</li>
+                <!--end::Item-->
+            </ul>
+            <!--end::Breadcrumb-->
+        </div>
+        <!--end::Page title-->
+    </div>
+    <!--end::Toolbar container-->
+</div>
+<!--end::Toolbar-->
+
+
+
+<div id="kt_app_content" class="app-content flex-column-fluid">
+    <!--begin::Content container-->
+    <div id="kt_app_content_container" class="app-container container-fluid">
+
+
+        <div class="card shadow-sm border-0">
+
+            <div class="card-body">
+                <button data-bs-toggle="modal" data-bs-target="#dataCreateModal" class="btn btn-sm btn-success mb-2"> <i
+                        class="fa fa-plus"></i>Add New
+                </button>
+                <a href="{{ route('activities-attributes.index') }}" class="btn btn-info btn-sm">Go Back</a>
+                <table id="featuredProjectTitleHeading" class="display" style="width:100%">
+                    <thead>
+                        <tr>
+                            <th>{{ __('messages.serial_no') }}</th>
+                            <th> {{ __('messages.name') }}</th>
+                            <th>{{ __('messages.action') }}</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="dataEditModal" tabindex="-1" aria-labelledby="dataEditModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content" id="modalShow"
+            style="background-color: #f8f9fa; border-radius: 8px; border: 1px solid #ddd;">
+
+        </div>
+    </div>
+</div>
+<!-- Custom CSS for Table Borders -->
+@include('backend.activities_attributes_terms.create')
+@endsection
+@push('script')
+<!-- Include jQuery and DataTables with Bootstrap -->
+<script src="{{ asset('assets/backend/js/jquery.dataTables.min.js') }}"></script>
+<script src="{{ asset('assets/backend/js/dataTables.bootstrap5.min.js') }}"></script>
+
+<script>
+    $(document).ready(function() {
+        $('#featuredProjectTitleHeading').DataTable({
+            processing: true,
+            serverSide: true,
+            ajax: "{{ route('activities-attributes-terms.getdata', $attribute->id) }}",
+
+            columns: [{
+                    data: null, // Use null to signify that this column does not map directly to any data source
+                    name: 'serial_number',
+                    render: function(data, type, row, meta) {
+                        return meta.row + meta.settings._iDisplayStart +
+                            1; // Calculate the serial number
+                    },
+                    orderable: false,
+                    searchable: false
+                },
+                {
+                    data: 'name',
+                    name: 'name'
+                },
+                {
+                    data: 'action',
+                    name: 'action',
+                    orderable: false,
+                    searchable: false
+                }
+            ]
+        });
+
+    });
+
+
+
+    $(document).on('click', '.edit', function() {
+        var dataId = $(this).data('id');
+        $.ajax({
+            url: '/admin/activities-attributes-terms/edit/' + dataId,
+            type: 'GET',
+            success: function(response) {
+                $('#modalShow').html(response);
+                $('#dataEditModal').modal('show');
+            }
+        })
+    });
+
+    $(document).on('click', '.delete', function(event) {
+        event.preventDefault(); // Prevent the default form submission
+        let form = $(this).closest('form'); // Get the closest form element
+        Swal.fire({
+            title: "Are you sure?",
+            text: "You won't be able to revert this!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#d33",
+            cancelButtonColor: "#3085d6",
+            confirmButtonText: "Yes, delete it!"
+        }).then((result) => {
+            if (result.isConfirmed) {
+                form.submit(); // Submit the form if confirmed
+            }
+        });
+    });
+</script>
+@if (request()->has('added-successfully'))
+    <script>
+        $(document).ready(function() {
+            Swal.fire({
+                icon: "success",
+                title: "{{ request('added-successfully') }}",
+                showConfirmButton: false,
+                timer: 2000
+            });
+            // Clear the query parameter from the URL
+            const url = new URL(window.location.href);
+            url.searchParams.delete('added-successfully');
+            window.history.replaceState(null, '', url);
+        });
+    </script>
+@endif
+@endpush

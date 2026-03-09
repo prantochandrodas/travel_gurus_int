@@ -42,7 +42,6 @@ class SettingController extends Controller
                 return redirect()->route('admin.dashboard');
             }
             $currency = Currency::find($request->currency);
-
             $data = GeneralSetting::first();
             $validator = Validator::make($request->all(), [
                 'name' => 'required|string|max:255',
@@ -54,7 +53,6 @@ class SettingController extends Controller
                 'vat' => 'required',
                 'logo' => 'nullable|image|mimes:jpeg,png,jpg,gif,wedp|max:2048',
                 'favicon' => 'nullable|image|mimes:jpeg,png,jpg,gif,wedp|max:2048',
-
             ]);
             if ($validator->fails()) {
                 Alert::error('Error', "Invalid Data given!");
@@ -74,7 +72,6 @@ class SettingController extends Controller
             $data->google_map = $request->input('google_map');
             $data->updated_by =   auth()->user()->id;
 
-
             if ($data->logo != null) {
                 $imagePath = public_path('uploads/settings/' . $data->logo);
                 if (file_exists($imagePath)) {
@@ -86,7 +83,6 @@ class SettingController extends Controller
                 $file = $request->file('logo');
                 $file_name = uploadImage($file, 'logo', 'logo');
                 $imageName = $file_name;
-
                 $data->logo = $imageName;
             }
             $loginPageImageName = null;
@@ -94,7 +90,6 @@ class SettingController extends Controller
                 $file = $request->file('login_page_image');
                 $file_name = uploadImage($file, 'logo', 'login_page_image');
                 $loginPageImageName = $file_name;
-
                 $data->login_page_image = $loginPageImageName;
             }
 

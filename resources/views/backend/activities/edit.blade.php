@@ -339,8 +339,7 @@
                             enctype="multipart/form-data">
                             @method('PUT')
                             @csrf
-                            <div class="row gap-2"
-                                style="display: flex; justify-content: center; padding: 0px!important; border:none!important;">
+                            <div class="row gap-2" style=" padding: 0px!important; border:none!important;">
 
                                 <!-- ===== ROW 1 : MAIN FORM (col-md-8) ===== -->
                                 <div class="col-md-7">
@@ -535,37 +534,23 @@
                                     </div>
                                 </div>
                                 <div class="col-md-4">
-                                    {{-- ========== FACILITIES ========== --}}
-                                    <h3 class="mb-3">Attribute: Facilities</h3>
-                                    <div class="p-3 mb-4" style="background:#fff">
-                                        @foreach ($facilities as $facility)
-                                            <div class="form-check mb-2">
-                                                <input class="form-check-input" type="checkbox" name="facilities[]"
-                                                    value="{{ $facility->id }}" id="facility_{{ $facility->id }}"
-                                                    {{ in_array($facility->id, $storedFacilityIds ?? []) ? 'checked' : '' }}>
-
-                                                <label class="form-check-label" for="facility_{{ $facility->id }}"
-                                                    style="color: black; font-size: 15px">
-                                                    {{ $facility->name }}
-                                                </label>
-                                            </div>
-                                        @endforeach
-                                    </div>
-                                    <h3 class="mb-3">Attribute: Transports</h3>
-                                    <div class="p-3 mb-4" style="background:#fff">
-                                        @foreach ($transports as $transport)
-                                            <div class="form-check mb-2">
-                                                <input class="form-check-input" type="checkbox" name="transports[]"
-                                                    value="{{ $transport->id }}" id="transport_{{ $transport->id }}"
-                                                    {{ in_array($transport->id, $storedTransportIds ?? []) ? 'checked' : '' }}>
-
-                                                <label class="form-check-label" for="transport_{{ $transport->id }}"
-                                                    style="color: black; font-size: 15px">
-                                                    {{ $transport->name }}
-                                                </label>
-                                            </div>
-                                        @endforeach
-                                    </div>
+                                    @foreach ($attributes as $attribute)
+                                        <h3 class="mb-3">Attribute: {{ $attribute->name }}</h3>
+                                        <div class="p-3 mb-4" style="background:#fff">
+                                            @foreach ($attribute->terms as $term)
+                                                <div class="form-check mb-2">
+                                                    <input class="form-check-input" type="checkbox"
+                                                        name="attributes[{{ $attribute->id }}][]"
+                                                        value="{{ $term->id }}" id="term_{{ $term->id }}"
+                                                        {{ in_array($term->id, $selectedTerms) ? 'checked' : '' }}>
+                                                    <label class="form-check-label" for="term_{{ $term->id }}"
+                                                        style="color:black; font-size:15px">
+                                                        {{ $term->name }}
+                                                    </label>
+                                                </div>
+                                            @endforeach
+                                        </div>
+                                    @endforeach
 
                                     <h3>Feature Image</h3>
                                     <div class="row mb-2">
@@ -577,21 +562,17 @@
 
                                     </div>
                                     <h3>Activities Image Gallery</h3>
+                                    <div class="mt-3 d-flex">
+                                        @foreach ($images as $img)
+                                            <div class="col-md-4 mb-3 position-relative existing-image"
+                                                data-id="{{ $img->id }}">
+                                                <img src="{{ asset('/uploads/activitie_gallery/' . $img->image) }}"
+                                                    style="width: 100%; object-fit:cover; border:1px solid #ddd; border-radius:4px;"
+                                                    alt="Destination Image">
 
-                                    <div id="image-wrapper" class="mt-4">
-
-                                        <!-- First Row -->
-                                        <div class="row image-row mb-2">
-                                            @foreach ($images as $img)
-                                                <div class="col-md-4 mb-3 position-relative existing-image"
-                                                    data-id="{{ $img->id }}">
-                                                    <img src="{{ asset('/uploads/activitie_gallery/' . $img->image) }}"
-                                                        style="width: 100%; object-fit:cover; border:1px solid #ddd; border-radius:4px;"
-                                                        alt="Destination Image">
-
-                                                    <!-- Delete Button (Top Right, subtle) -->
-                                                    <button type="button" class="delete-existing-image position-absolute"
-                                                        style="
+                                                <!-- Delete Button (Top Right, subtle) -->
+                                                <button type="button" class="delete-existing-image position-absolute"
+                                                    style="
                                                     top:5px;
                                                     right:18px;
                                                     padding: 2px 6px;
@@ -602,24 +583,39 @@
                                                     border:none;
                                                     cursor:pointer;
                                                 ">&times;</button>
-                                                </div>
-                                            @endforeach
-                                            <div class="col-md-10">
-                                                <input type="file" class="form-control" name="image[]"
-                                                    accept="image/*">
                                             </div>
-                                            <div class="col-md-2 d-flex align-items-center">
-                                                <button type="button" class="btn btn-primary add-image">+</button>
+                                        @endforeach
+                                    </div>
+                                    <div id="image-wrapper" class="mt-4 image-box">
+
+                                        <div class="row image-row align-items-center mb-2"
+                                            style="margin:0; padding:0; border:none">
+                                            <div class="col-9"
+                                                style="padding-left:0px!important; padding-right:0px!important">
+                                                <input type="file" class="form-control" name="image[]">
+                                            </div>
+
+                                            <div class="col-2 d-flex">
+                                                <button type="button"
+                                                    class="btn btn-primary w-100 add-image d-flex justify-content-center align-items-center"
+                                                    style="height: 38px; font-size: 18px;">
+                                                    +
+                                                </button>
                                             </div>
                                         </div>
+
+                                        <!-- Validation errors -->
+                                        @error('image')
+                                            <span class="text-danger d-block mt-1">{{ $message }}</span>
+                                        @enderror
+
+                                        @error('image.*')
+                                            <span class="text-danger d-block mt-1">{{ $message }}</span>
+                                        @enderror
+
                                     </div>
-                                    <!-- Validation Errors -->
-                                    @error('image')
-                                        <span class="text-danger d-block mt-1">{{ $message }}</span>
-                                    @enderror
-                                    @error('image.*')
-                                        <span class="text-danger d-block mt-1">{{ $message }}</span>
-                                    @enderror
+
+
 
                                     <div class="mt-4">
                                         <button type="submit" id="save_btn" class="btn btn-success w-100">

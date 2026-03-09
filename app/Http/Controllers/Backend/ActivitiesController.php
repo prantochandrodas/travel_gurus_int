@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Backend;
 
 use App\Http\Controllers\Controller;
 use App\Models\Activitie;
+use App\Models\ActivitiesAttributes;
 use App\Models\ActivitiesExclude;
 use App\Models\ActivitiesFacilities;
 use App\Models\ActivitiesFacilitiesStore;
@@ -12,6 +13,7 @@ use App\Models\ActivitiesFeatureStore;
 use App\Models\ActivitiesHighlights;
 use App\Models\ActivitiesImageGallery;
 use App\Models\ActivitiesInclude;
+use App\Models\ActivitiesTermStore;
 use App\Models\ActivitiesTransport;
 use App\Models\ActivitiesTransportStore;
 use Illuminate\Http\Request;
@@ -203,32 +205,20 @@ class ActivitiesController extends Controller
             }
 
 
-            if (
-                $request->filled('facilities') &&
-                is_array($request->get('facilities'))
-            ) {
-                foreach ($request->get('facilities') as $key => $facilities) {
 
-                    ActivitiesFacilitiesStore::create([
-                        'activities_id' => $data->id,
-                        'facility_id' => $facilities
+            $attributes = $request->input('attributes');
+            foreach ($attributes as $attribute_id => $terms) {
+                foreach ($terms as $term_id) {
+                    \DB::table('activities_term_stores')->insert([
+                        'activities_id' =>  $data->id,
+                        'attribute_id' => $attribute_id,
+                        'attribute_terms_id' => $term_id,
+                        'created_at' => now(),
+                        'updated_at' => now()
                     ]);
                 }
             }
 
-
-            if (
-                $request->filled('transports') &&
-                is_array($request->get('transports'))
-            ) {
-                foreach ($request->get('transports') as $key => $transports) {
-
-                    ActivitiesTransportStore::create([
-                        'activities_id' => $data->id,
-                        'transport_id' => $transports
-                    ]);
-                }
-            }
 
 
 
@@ -243,9 +233,8 @@ class ActivitiesController extends Controller
     }
     public function create()
     {
-        $facilities = ActivitiesFacilities::where('status', 1)->get();
-        $transports = ActivitiesTransport::where('status', 1)->get();
-        return view('backend.activities.create', compact('facilities', 'transports'));
+        $attributes = ActivitiesAttributes::with('terms')->get();
+        return view('backend.activities.create', compact('attributes'));
     }
     public function edit($id)
     {
@@ -271,7 +260,15 @@ class ActivitiesController extends Controller
         $highlights = ActivitiesHighlights::where('activities_id', $data->id)->get();
 
 
-        return view('backend.activities.edit', compact('data', 'images', 'faqs', 'includs', 'excludes', 'facilities', 'transports', 'highlights', 'storedFacilityIds', 'storedTransportIds'));
+
+        $attributes = ActivitiesAttributes::with('terms')->get();
+        $selectedTerms = \DB::table('activities_term_stores')
+            ->where('activities_id', $id)
+            ->pluck('attribute_terms_id')
+            ->toArray();
+
+
+        return view('backend.activities.edit', compact('data', 'attributes', 'selectedTerms', 'images', 'faqs', 'includs', 'excludes', 'facilities', 'transports', 'highlights', 'storedFacilityIds', 'storedTransportIds'));
     }
 
     public function deleteImage(Request $request)
@@ -379,9 +376,20 @@ class ActivitiesController extends Controller
             ActivitiesInclude::where('activities_id', $find->id)->delete();
             ActivitiesExclude::where('activities_id', $find->id)->delete();
             ActivitiesHighlights::where('activities_id', $find->id)->delete();
-            ActivitiesTransportStore::where('activities_id', $find->id)->delete();
-            ActivitiesFacilitiesStore::where('activities_id', $find->id)->delete();
+            ActivitiesTermStore::where('activities_id', $find->id)->delete();
 
+            $attributes = $request->input('attributes');
+            foreach ($attributes as $attribute_id => $terms) {
+                foreach ($terms as $term_id) {
+                    \DB::table('activities_term_stores')->insert([
+                        'activities_id' =>  $find->id,
+                        'attribute_id' => $attribute_id,
+                        'attribute_terms_id' => $term_id,
+                        'created_at' => now(),
+                        'updated_at' => now()
+                    ]);
+                }
+            }
             if (
                 $request->filled('faq_qusation') &&
                 is_array($request->get('faq_qusation'))
@@ -444,32 +452,6 @@ class ActivitiesController extends Controller
             }
 
 
-            if (
-                $request->filled('facilities') &&
-                is_array($request->get('facilities'))
-            ) {
-                foreach ($request->get('facilities') as $key => $facilities) {
-
-                    ActivitiesFacilitiesStore::create([
-                        'activities_id' => $find->id,
-                        'facility_id' => $facilities
-                    ]);
-                }
-            }
-
-
-            if (
-                $request->filled('transports') &&
-                is_array($request->get('transports'))
-            ) {
-                foreach ($request->get('transports') as $key => $transports) {
-
-                    ActivitiesTransportStore::create([
-                        'activities_id' => $find->id,
-                        'transport_id' => $transports
-                    ]);
-                }
-            }
 
 
             DB::commit();

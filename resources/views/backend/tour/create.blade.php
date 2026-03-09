@@ -774,7 +774,6 @@
         $(document).ready(function() {
             // Add new destination field
             $(document).on('click', '.add-destination', function() {
-
                 let html = `
                    <div class="image-box mt-3">
                          <div class="row destination-row align-items-center mb-2" style="margin:0; padding:0; border:none">
@@ -820,9 +819,7 @@
             // Country change → City load by country
             $('#country_id').on('change', function() {
                 let countryId = $(this).val();
-
                 if (countryId) {
-
                     // 🔹 Load State
                     $.ajax({
                         url: '/admin/get-state/' + countryId,
@@ -852,20 +849,16 @@
                             });
                         }
                     });
-
                 } else {
                     $('#state_id').empty().append('<option value="">Select One</option>');
                     $('#city_id').empty().append('<option value="">Select One</option>');
                 }
             });
 
-
             // State change → City refine by state + country
             $('#state_id').on('change', function() {
-
                 let stateId = $(this).val();
                 let countryId = $('#country_id').val();
-
                 if (stateId && countryId) {
                     $.ajax({
                         url: '/admin/get-city-by-state/' + countryId + '/' + stateId,
@@ -886,15 +879,15 @@
             // Add new image field
             $(document).on('click', '.add-image', function() {
                 let html = `
-            <div class="row image-row mb-2 align-items-center" style="margin:0; padding:0; border:none">
-                <div class="col-9 p-0">
-                    <input type="file" class="form-control" name="image[]">
-                </div>
-                <div class="col-2 d-flex align-items-center">
-                    <button type="button" class="btn btn-danger remove-image w-100 d-flex justify-content-center align-items-center" style="font-size:18px; height: 38px;">×</button>
-                </div>
-            </div>
-        `;
+                    <div class="row image-row mb-2 align-items-center" style="margin:0; padding:0; border:none">
+                        <div class="col-9 p-0">
+                            <input type="file" class="form-control" name="image[]">
+                        </div>
+                        <div class="col-2 d-flex align-items-center">
+                            <button type="button" class="btn btn-danger remove-image w-100 d-flex justify-content-center align-items-center" style="font-size:18px; height: 38px;">×</button>
+                        </div>
+                    </div>
+                `;
                 $('#image-wrapper').append(html);
             });
 
@@ -920,7 +913,6 @@
                     `;
                 $('#faq-wrapper').prepend(html);
             });
-
             // Remove image field
             $(document).on('click', '.remove-faq', function() {
                 $(this).closest('.faq-row').remove();
@@ -932,9 +924,6 @@
 
     {{-- <script>
         $(document).ready(function() {
-
-
-
             $('#summernote').summernote({
                 height: 150
             });

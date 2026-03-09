@@ -31,11 +31,8 @@ class HotelAttributesController extends Controller
                 ->editColumn('status', function ($row) {
                     return $row->status == 1 ? '<span class="badge bg-success">Active</span>' : '<span class="badge bg-danger">Inactive</span>';
                 })
-
                 ->addColumn('terms', function ($row) {
-
                     $termsUrl = route('hotels-attributes-terms.index', $row->id);
-
                     return '<a href="' . $termsUrl . '"
                         class="btn btn-sm btn-info rounded">
                         ' . ($row->terms->count() ?? 0) . '
@@ -98,13 +95,9 @@ class HotelAttributesController extends Controller
         try {
             DB::beginTransaction();
 
-
-
             HotelAttributes::create([
                 'name' => $request->name,
             ]);
-
-
 
 
 

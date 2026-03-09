@@ -16,13 +16,13 @@ class PermissionOnlySeeder extends Seeder
         $permissions = [
 
             [
-                'group_name' => 'tour',
+                'group_name' => 'agent',
                 'permissions' => [
-                    'tour.list',
-                    'tour.create',
-                    'tour.edit',
-                    'tour.status',
-                    'tour.delete',
+                    'agent.list',
+                    'agent.create',
+                    'agent.edit',
+                    'agent.status',
+                    'agent.delete',
                 ],
             ],
 

@@ -59,12 +59,12 @@ if (isset($_COOKIE["sidebar_minimize_state"]) && $_COOKIE["sidebar_minimize_stat
                 <div class="menu-item">
                     <div
                         style="display: flex;
-                flex-direction: column;
-                align-items: center;
-                padding: 15px 10px;
-                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-                border-radius: 10px;
-                margin: 10px 0;">
+                        flex-direction: column;
+                        align-items: center;
+                        padding: 15px 10px;
+                        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                        border-radius: 10px;
+                        margin: 10px 0;">
                         <!-- User Info Section -->
                         <div style="display: flex; align-items: center; width: 100%; margin-bottom: 10px;">
                             @if ($userImage)
@@ -92,9 +92,9 @@ if (isset($_COOKIE["sidebar_minimize_state"]) && $_COOKIE["sidebar_minimize_stat
                             <!-- User Name -->
                             <span class="menu-title text-white"
                                 style="font-size: 16px;
-                         font-weight: 600;
-                         line-height: 1.3;
-                         word-break: break-word;">
+                                font-weight: 600;
+                                line-height: 1.3;
+                                word-break: break-word;">
                                 {{ $userName }}
                             </span>
                         </div>
@@ -102,9 +102,9 @@ if (isset($_COOKIE["sidebar_minimize_state"]) && $_COOKIE["sidebar_minimize_stat
                         <!-- Branch Name -->
                         <span class="menu-title text-white text-center"
                             style="font-size: 18px;
-                     font-weight: 700;
-                     margin-top: 5px;
-                     word-break: break-word;">
+                            font-weight: 700;
+                            margin-top: 5px;
+                            word-break: break-word;">
                             {{ $branchName }}
                         </span>
                     </div>
@@ -143,46 +143,34 @@ if (isset($_COOKIE["sidebar_minimize_state"]) && $_COOKIE["sidebar_minimize_stat
                 @endif
 
 
-
-
-
-
-
-
-
-
-
-
-
-
                 <div class="menu-item">
                     <!--begin:Menu link-->
-
                     <a class="menu-link {{ request()->routeIs('destination.*') ? 'active' : '' }}"
                         href="{{ route('destination.index') }}">
                         <span class="menu-icon">
-                            <i class="fas fa-cogs fs-2"></i>
-
+                            <i class="fa-solid fa-map-location-dot"></i>
                         </span>
                         <span class="menu-title">Destination</span>
                     </a>
                     <!--end:Menu link-->
                 </div>
+
                 @if (check_permission([
                         'activities.list',
-                        'activities-facilities.list',
-                        'activities-facilities.create',
-                        'activities-facilities.edit',
-                        'activities-facilities.delete',
+                        'activities.create',
+                        'activities.edit',
+                        'activities.delete',
+                        'activities-attributes.list',
+                        'activities-attributes.create',
+                        'activities-attributes.edit',
+                        'activities-attributes.delete',
                     ]))
-
-
                     <div data-kt-menu-trigger="click"
-                        class="menu-item menu-accordion {{ request()->routeIs('activities.*') || request()->routeIs('activities-facilities.create') || request()->routeIs('activities-facilities.index') || request()->routeIs('activities-facilities.edit') || request()->routeIs('activities-transports.create') || request()->routeIs('activities-transports.index') || request()->routeIs('activities-transports.edit') ? ' show' : '' }}">
+                        class="menu-item menu-accordion {{ request()->routeIs('activities.*') || request()->routeIs('activities-attributes.*') ? ' show' : '' }}">
                         <!--begin:Menu link-->
                         <span class="menu-link">
                             <span class="menu-icon">
-                                <i class="fa-solid fa-users fa-2x"></i>
+                                <i class="fa-solid fa-list-check"></i>
                             </span>
                             <span class="menu-title">Activities </span>
                             <span class="menu-arrow"></span>
@@ -190,7 +178,6 @@ if (isset($_COOKIE["sidebar_minimize_state"]) && $_COOKIE["sidebar_minimize_stat
                         <!--end:Menu link-->
                         <!--begin:Menu sub-->
                         <div class="menu-sub menu-sub-accordion">
-
                             @if (check_permission(['activities.list']))
                                 <div class="menu-item">
                                     <!--begin:Menu link-->
@@ -204,69 +191,20 @@ if (isset($_COOKIE["sidebar_minimize_state"]) && $_COOKIE["sidebar_minimize_stat
                                     <!--end:Menu link-->
                                 </div>
                             @endif
-
-                            @if (check_permission([
-                                    'activities-facilities.list',
-                                    'activities-facilities.create',
-                                    'activities-facilities.edit',
-                                    'activities-facilities.delete',
-                                    'activities-transports.list',
-                                    'activities-transports.create',
-                                    'activities-transports.edit',
-                                    'activities-transports.delete',
-                                ]))
-                                <!--begin:Menu item-->
-                                <div data-kt-menu-trigger="click"
-                                    class="menu-item menu-accordion {{ request()->routeIs('activities-facilities.create') || request()->routeIs('activities-facilities.index') || request()->routeIs('activities-facilities.edit') || request()->routeIs('activities-transports.create') || request()->routeIs('activities-transports.index') || request()->routeIs('activities-transports.edit') ? ' show' : '' }}">
+                            @if (check_permission(['activities-attributes.list']))
+                                <div class="menu-item">
                                     <!--begin:Menu link-->
-                                    <span class="menu-link">
+                                    <a class="menu-link {{ request()->routeIs('activities-attributes.*') ? ' active' : '' }}"
+                                        href="{{ route('activities-attributes.index') }}">
                                         <span class="menu-bullet">
                                             <span class="bullet bullet-dot"></span>
                                         </span>
-                                        <span class="menu-title">Attribute</span>
-                                        <span class="menu-arrow"></span>
-                                    </span>
+                                        <span class="menu-title">Activities Attributes</span>
+                                    </a>
                                     <!--end:Menu link-->
-                                    <!--begin:Menu sub-->
-                                    <div class="menu-sub menu-sub-accordion">
-                                        <!--begin:Menu item-->
-
-                                        @if (check_permission(['activities-facilities.list']))
-                                            <div class="menu-item">
-                                                <!--begin:Menu link-->
-                                                <a class="menu-link {{ request()->routeIs('activities-facilities.index') ? ' active' : '' }}"
-                                                    href="{{ route('activities-facilities.index') }}">
-                                                    <span class="menu-bullet">
-                                                        <span class="bullet bullet-dot"></span>
-                                                    </span>
-                                                    <span class="menu-title">Facilities</span>
-                                                </a>
-                                                <!--end:Menu link-->
-                                            </div>
-                                        @endif
-                                        @if (check_permission(['activities-transports.list']))
-                                            <div class="menu-item">
-                                                <!--begin:Menu link-->
-                                                <a class="menu-link {{ request()->routeIs('activities-transports.index') ? ' active' : '' }}"
-                                                    href="{{ route('activities-transports.index') }}">
-                                                    <span class="menu-bullet">
-                                                        <span class="bullet bullet-dot"></span>
-                                                    </span>
-                                                    <span class="menu-title">Transports</span>
-                                                </a>
-                                                <!--end:Menu link-->
-                                            </div>
-                                        @endif
-                                    </div>
-                                    <!--end:Menu sub-->
                                 </div>
-                                <!--end:Menu item-->
                             @endif
                             <!--begin:Menu item-->
-
-
-
-                            <!--end:Menu item-->
                         </div>
                         <!--end:Menu sub-->
                     </div>
@@ -292,7 +230,7 @@ if (isset($_COOKIE["sidebar_minimize_state"]) && $_COOKIE["sidebar_minimize_stat
                         <!--begin:Menu link-->
                         <span class="menu-link">
                             <span class="menu-icon">
-                                <i class="fa-solid fa-users fa-2x"></i>
+                                <i class="fa-solid fa-earth-americas"></i>
                             </span>
                             <span class="menu-title">Visa </span>
                             <span class="menu-arrow"></span>
@@ -340,6 +278,72 @@ if (isset($_COOKIE["sidebar_minimize_state"]) && $_COOKIE["sidebar_minimize_stat
                 @endif
 
                 @if (check_permission([
+                        'transport.list',
+                        'transport.list',
+                        'transport.create',
+                        'transport.edit',
+                        'transport.delete',
+                        'transport-attributes.list',
+                        'transport-attributes.list',
+                        'transport-attributes.create',
+                        'transport-attributes.edit',
+                        'transport-attributes.delete',
+                    ]))
+
+
+                    <div data-kt-menu-trigger="click"
+                        class="menu-item menu-accordion {{ request()->routeIs('transport-attributes.*') || request()->routeIs('transport.*') ? ' show' : '' }}">
+                        <!--begin:Menu link-->
+                        <span class="menu-link">
+                            <span class="menu-icon">
+                                <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                            </span>
+                            <span class="menu-title">Transport </span>
+                            <span class="menu-arrow"></span>
+                        </span>
+                        <!--end:Menu link-->
+                        <!--begin:Menu sub-->
+                        <div class="menu-sub menu-sub-accordion">
+
+                            @if (check_permission(['transport-attributes.list']))
+                                <div class="menu-item">
+                                    <!--begin:Menu link-->
+                                    <a class="menu-link {{ request()->routeIs('transport-attributes.*') ? ' active' : '' }}"
+                                        href="{{ route('transport-attributes.index') }}">
+                                        <span class="menu-bullet">
+                                            <span class="bullet bullet-dot"></span>
+                                        </span>
+                                        <span class="menu-title">Transport Attributes</span>
+                                    </a>
+                                    <!--end:Menu link-->
+                                </div>
+                            @endif
+                            @if (check_permission(['transport.list']))
+                                <div class="menu-item">
+                                    <!--begin:Menu link-->
+                                    <a class="menu-link {{ request()->routeIs('transport.*') ? ' active' : '' }}"
+                                        href="{{ route('transport.index') }}">
+                                        <span class="menu-bullet">
+                                            <span class="bullet bullet-dot"></span>
+                                        </span>
+                                        <span class="menu-title">Transport List</span>
+                                    </a>
+                                    <!--end:Menu link-->
+                                </div>
+                            @endif
+
+
+
+
+
+                            <!--end:Menu item-->
+                        </div>
+                        <!--end:Menu sub-->
+                    </div>
+                    <!--end:Menu item-->
+                @endif
+
+                @if (check_permission([
                         'hotels-attributes.list',
                         'hotels-attributes.list',
                         'hotels-attributes.create',
@@ -351,19 +355,16 @@ if (isset($_COOKIE["sidebar_minimize_state"]) && $_COOKIE["sidebar_minimize_stat
                         'hotels.edit',
                         'hotels.delete',
                     ]))
-
-
                     <div data-kt-menu-trigger="click"
                         class="menu-item menu-accordion {{ request()->routeIs('hotels-attributes.*') || request()->routeIs('hotel.*') ? ' show' : '' }}">
                         <!--begin:Menu link-->
                         <span class="menu-link">
                             <span class="menu-icon">
-                                <i class="fa-solid fa-users fa-2x"></i>
+                                <i class="fa-solid fa-house"></i>
                             </span>
                             <span class="menu-title">Hotel </span>
                             <span class="menu-arrow"></span>
                         </span>
-                        <!--end:Menu link-->
                         <!--begin:Menu sub-->
                         <div class="menu-sub menu-sub-accordion">
                             @if (check_permission(['hotels-attributes.list']))
@@ -424,7 +425,7 @@ if (isset($_COOKIE["sidebar_minimize_state"]) && $_COOKIE["sidebar_minimize_stat
                         <!--begin:Menu link-->
                         <span class="menu-link">
                             <span class="menu-icon">
-                                <i class="fa-solid fa-users fa-2x"></i>
+                                <i class="fa-solid fa-umbrella"></i>
                             </span>
                             <span class="menu-title">Tour </span>
                             <span class="menu-arrow"></span>
@@ -483,7 +484,7 @@ if (isset($_COOKIE["sidebar_minimize_state"]) && $_COOKIE["sidebar_minimize_stat
                     <a class="menu-link {{ request()->routeIs('advertisement.*') ? 'active' : '' }}"
                         href="{{ route('advertisement.index') }}">
                         <span class="menu-icon">
-                            <i class="fas fa-cogs fs-2"></i>
+                            <i class="fa-solid fa-bullhorn"></i>
                         </span>
                         <span class="menu-title">Advertisement</span>
                     </a>
@@ -495,9 +496,31 @@ if (isset($_COOKIE["sidebar_minimize_state"]) && $_COOKIE["sidebar_minimize_stat
                     <a class="menu-link {{ request()->routeIs('customer.*') ? 'active' : '' }}"
                         href="{{ route('customer.index') }}">
                         <span class="menu-icon">
-                            <i class="fas fa-cogs fs-2"></i>
+                            <i class="fa-solid fa-users"></i>
                         </span>
                         <span class="menu-title">Customer</span>
+                    </a>
+                    <!--end:Menu link-->
+                </div>
+                <div class="menu-item">
+                    <!--begin:Menu link-->
+                    <a class="menu-link {{ request()->routeIs('staff.*') ? 'active' : '' }}"
+                        href="{{ route('staff.index') }}">
+                        <span class="menu-icon">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </span>
+                        <span class="menu-title">Staff</span>
+                    </a>
+                    <!--end:Menu link-->
+                </div>
+                <div class="menu-item">
+                    <!--begin:Menu link-->
+                    <a class="menu-link {{ request()->routeIs('agent.*') ? 'active' : '' }}"
+                        href="{{ route('agent.index') }}">
+                        <span class="menu-icon">
+                            <i class="fa-solid fa-user-gear"></i>
+                        </span>
+                        <span class="menu-title">Agents</span>
                     </a>
                     <!--end:Menu link-->
                 </div>
@@ -521,7 +544,7 @@ if (isset($_COOKIE["sidebar_minimize_state"]) && $_COOKIE["sidebar_minimize_stat
                         <!--begin:Menu link-->
                         <span class="menu-link">
                             <span class="menu-icon">
-                                <i class="fa-solid fa-users fa-2x"></i>
+                                <i class="fa-solid fa-note-sticky"></i>
                             </span>
                             <span class="menu-title">Blog </span>
                             <span class="menu-arrow"></span>
@@ -586,7 +609,7 @@ if (isset($_COOKIE["sidebar_minimize_state"]) && $_COOKIE["sidebar_minimize_stat
                         <!--begin:Menu link-->
                         <span class="menu-link">
                             <span class="menu-icon">
-                                <i class="fa-solid fa-users fa-2x"></i>
+                                <i class="fa-solid fa-user"></i>
                             </span>
                             <span class="menu-title">{{ __('messages.user_management') }}</span>
                             <span class="menu-arrow"></span>
@@ -594,7 +617,6 @@ if (isset($_COOKIE["sidebar_minimize_state"]) && $_COOKIE["sidebar_minimize_stat
                         <!--end:Menu link-->
                         <!--begin:Menu sub-->
                         <div class="menu-sub menu-sub-accordion">
-
                             @if (check_permission(['user.list']))
                                 <div class="menu-item">
                                     <!--begin:Menu link-->
@@ -621,6 +643,7 @@ if (isset($_COOKIE["sidebar_minimize_state"]) && $_COOKIE["sidebar_minimize_stat
                                     <!--end:Menu link-->
                                 </div>
                             @endif
+
                             @if (check_permission(['role.list', 'role.create', 'role.edit', 'role.delete']))
                                 <!--begin:Menu item-->
                                 <div data-kt-menu-trigger="click"
@@ -637,7 +660,6 @@ if (isset($_COOKIE["sidebar_minimize_state"]) && $_COOKIE["sidebar_minimize_stat
                                     <!--begin:Menu sub-->
                                     <div class="menu-sub menu-sub-accordion">
                                         <!--begin:Menu item-->
-
                                         @if (check_permission(['role.list']))
                                             <div class="menu-item">
                                                 <!--begin:Menu link-->
@@ -729,7 +751,6 @@ if (isset($_COOKIE["sidebar_minimize_state"]) && $_COOKIE["sidebar_minimize_stat
                         <!--end:Menu link-->
                         <!--begin:Menu sub-->
                         <div class="menu-sub menu-sub-accordion">
-
                             @if (check_permission(['country.list']))
                                 <div class="menu-item">
                                     <!--begin:Menu link-->
@@ -782,7 +803,6 @@ if (isset($_COOKIE["sidebar_minimize_state"]) && $_COOKIE["sidebar_minimize_stat
                                     <!--end:Menu link-->
                                 </div>
                             @endif
-
                             @if (check_permission(['profile.view']))
                                 <div class="menu-item">
                                     <!--begin:Menu link-->
@@ -815,7 +835,6 @@ if (isset($_COOKIE["sidebar_minimize_state"]) && $_COOKIE["sidebar_minimize_stat
                     </div>
                     <!--end:Menu item-->
                 @endif
-
 
 
                 <!--end:Menu item-->
